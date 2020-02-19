@@ -79,13 +79,14 @@ We designed our code to handle incorrect inputs from the user. If the user input
             
 Additionally, we also accounted for if the user tries to send a message to someone that is not an active user. In this case, the user will get a message from the server that the message was unable to be sent and that they should try again. 
 
-	public void sendMessage(String start, String dest, String message) throws RemoteException{
+public void sendMessage(String start, String dest, String message) throws RemoteException{
 		Registry registry = LocateRegistry.getRegistry();
 
-		if (users.contains(dest)){
+		if (!users.contains(dest)){
 		try{
-			ClientInterface stub = (ClientInterface) registry.lookup(dest);
-			stub.messageFromServer("message from " + start + ": " + message);
+			ClientInterface stub = (ClientInterface) registry.lookup(start);
+			stub.messageFromServer("Unable to send message to " + dest
+															+ ". Please try again!");
 		}
 		catch(Exception e){
 			System.err.println("Exception :" + e.toString());
@@ -93,9 +94,8 @@ Additionally, we also accounted for if the user tries to send a message to someo
 	}
 	else {
 		try{
-			ClientInterface stub = (ClientInterface) registry.lookup(start);
-			stub.messageFromServer("Unable to send message to " + dest
-															+ ". Please try again!");
+				ClientInterface stub = (ClientInterface) registry.lookup(dest);
+			  stub.messageFromServer("message from " + start + ": " + message);
 		}
 		catch(Exception e){
 			System.err.println("Exception :" + e.toString());
