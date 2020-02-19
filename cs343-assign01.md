@@ -37,16 +37,14 @@ a.     If yes, mention two of these errors, and copy and paste below parts of yo
 
 We designed our code to handle incorrect inputs from the user. If the user inputs something other than the commands that are available they will get an error message that tells them the commands that they are able to use and to try again. 
 
-                  if (split_msg.length == 1) {
-                      if (split_msg[0].equals("list")){
+                   if (split_msg.length == 1 && split_msg[0].equals("list")){
                           System.out.println(stub.list());
                       }
 
-                      else if (split_msg[0].equals("quit")){
+                else if (split_msg.length == 1 && split_msg[0].equals("quit")){
                           stub.quit(username);
                           System.exit(0);
                       }
-                  }
 
                  else if (split_msg.length == 2 && split_msg[0].equals("register")){
                      username = split_msg[1];
